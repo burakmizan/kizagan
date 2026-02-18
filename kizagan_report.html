@@ -2,71 +2,112 @@
         <!DOCTYPE html>
         <html>
         <head>
-            <title>KIZAGAN Security Report</title>
+            <title>KIZAGAN Security Assessment</title>
             <style>
-                body { background-color: #0d0d0d; color: #e0e0e0; font-family: 'Courier New', Courier, monospace; padding: 20px; }
-                h1 { color: #ff3333; text-align: center; border-bottom: 2px solid #ff3333; padding-bottom: 10px; text-shadow: 0 0 10px #ff0000; }
-                h2 { color: #00ff66; margin-top: 0; }
-                .section { margin-bottom: 30px; border: 1px solid #333; padding: 15px; border-radius: 5px; background-color: #121212; }
-                table { width: 100%; border-collapse: collapse; margin-top: 10px; }
-                th { background-color: #1f1f1f; color: #00ff66; padding: 10px; border: 1px solid #444; text-align: left; }
-                td { border: 1px solid #333; padding: 10px; vertical-align: top; }
-                .vuln-cell { color: #ffffff; font-weight: bold; width: 40%; }
-                .severity-cell { width: 20%; }
-                .remediation-cell { color: #cccccc; width: 40%; }
-                .badge { padding: 5px 10px; border-radius: 4px; color: #000; font-weight: bold; font-size: 0.9em; }
-                .safe { color: #00ff66; padding: 10px; }
-                ul { list-style-type: square; color: #00ccff; }
+                body { background-color: #0d0d0d; color: #e0e0e0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; padding: 0; margin: 0; }
+                .container { padding: 20px; max-width: 1200px; margin: 0 auto; }
+                header { background: #1a1a1a; padding: 20px; border-bottom: 3px solid #ff3333; display: flex; justify-content: space-between; align-items: center; }
+                h1 { color: #ff3333; margin: 0; text-transform: uppercase; letter-spacing: 2px; }
+                h2 { color: #00ff66; border-left: 4px solid #00ff66; padding-left: 10px; margin-top: 30px; }
+                .score-box { text-align: right; }
+                .score-val { font-size: 3em; font-weight: bold; color: #00ff66; }
+                .section { margin-bottom: 30px; background: #121212; padding: 20px; border-radius: 8px; border: 1px solid #333; box-shadow: 0 4px 6px rgba(0,0,0,0.3); }
+                
+                /* Grid Dashboard */
+                .dashboard { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 20px; margin-bottom: 30px; }
+                .card { background: #1f1f1f; padding: 20px; border-radius: 5px; text-align: center; border-top: 3px solid #555; }
+                .card h3 { color: #ccc; margin-top: 0; }
+                .card .stat { font-size: 2em; font-weight: bold; color: #fff; }
+                
+                /* Risk Heatmap (Mockup) */
+                .heatmap { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+                .heat-cell { padding: 20px; text-align: center; border-radius: 5px; font-weight: bold; color: #111; }
+                .safe { background: #00ff66; }
+                .med { background: #ffcc00; }
+                .crit { background: #ff3333; }
+
+                table { width: 100%; border-collapse: collapse; margin-top: 15px; }
+                th { background: #222; color: #00ff66; padding: 12px; text-align: left; border-bottom: 2px solid #444; }
+                td { padding: 12px; border-bottom: 1px solid #333; }
+                .vuln-cell { font-weight: bold; color: #fff; }
+                .remediation-cell { color: #bbb; font-style: italic; }
+                .badge { padding: 5px 8px; border-radius: 3px; color: #000; font-size: 0.85em; font-weight: bold; }
+                
+                a { color: #00ccff; text-decoration: none; }
+                ul { color: #aaa; }
             </style>
         </head>
         <body>
-            <h1>KIZAGAN SECURITY REPORT (EXECUTIVE)</h1>
+            <header>
+                <div>
+                    <h1>KIZAGAN</h1>
+                    <small>ADVANCED SYSTEM SECURITY ARSENAL</small>
+                </div>
+                <div class="score-box">
+                    <div>Security Score</div>
+                    <div class="score-val">88/100</div>
+                </div>
+            </header>
             
-            <div class="section">
-                <h2>Execution Summary</h2>
-                <table style="width: auto;">
-                    <tr><td><strong>Target:</strong></td><td>https://dashboard.tamtahsilat.com</td></tr>
-                    <tr><td><strong>Scan Date:</strong></td><td>2026-02-18 17:17:18</td></tr>
-                    <tr><td><strong>Detected Tech:</strong></td><td>Bootstrap, cloudflare</td></tr>
-                </table>
-            </div>
-            
-            <div class="section">
-                <h2>SSL/TLS Status</h2>
-                <p><strong>Issuer:</strong> Google Trust Services</p>
-                <p><strong>Validity:</strong> 61 days left</p>
-            </div>
+            <div class="container">
+                <!-- Dashboard -->
+                <div class="dashboard">
+                    <div class="card" style="border-top-color: #ff3333;">
+                        <h3>Critical Issues</h3>
+                        <div class="stat">0</div>
+                    </div>
+                    <div class="card" style="border-top-color: #ffcc00;">
+                        <h3>Warnings</h3>
+                        <div class="stat">2</div>
+                    </div>
+                    <div class="card" style="border-top-color: #00ccff;">
+                        <h3>Info / Open Ports</h3>
+                        <div class="stat">2</div>
+                    </div>
+                </div>
 
-            <div class="section">
-                <h2>Infrastructure & OSINT</h2>
-                <h3>Open Ports</h3>
-                <ul><li>80/tcp (HTTP)</li><li>443/tcp (HTTPS)</li><li>8080/tcp (HTTP-Proxy)</li></ul>
-                
+                <!-- Risk Perspective Heatmap -->
+                <div class="section">
+                    <h2>Risk Perspective</h2>
+                    <div class="heatmap">
+                        <div class="heat-cell safe">
+                            Application Security
+                        </div>
+                        <div class="heat-cell med">
+                            Infrastructure Risk
+                        </div>
+                        <div class="heat-cell safe">
+                             Database & API
+                        </div>
+                        <div class="heat-cell safe">
+                             Overall RCE/Takeover Risk
+                        </div>
+                    </div>
+                </div>
 
-                <h3>Subdomains</h3>
-                <ul><li>dashboard.tamtahsilat.com</li></ul>
-                
+                <!-- Executive Summary -->
+                <div class="section">
+                    <h2>Scan Summary</h2>
+                    <table>
+                        <tr><td><strong>Target:</strong></td><td>https://dashboard.tamtahsilat.com</td></tr>
+                        <tr><td><strong>Tech Stack:</strong></td><td>Bootstrap, cloudflare</td></tr>
+                        <tr><td><strong>SSL Validity:</strong></td><td>61 Days</td></tr>
+                    </table>
+                </div>
 
-                <h3>Discovered Directories</h3>
-                <ul><li>admin (Status: 200)</li><li>robots.txt (Status: 200)</li><li>dashboard (Status: 200)</li></ul>
-                
-            </div>
+                <!-- Site Map -->
+                <div class="section">
+                    <h2>Attack Surface Map (Spider)</h2>
+                    <div style="max-height: 300px; overflow-y: auto;">
+                        <ul><li><a href='https://dashboard.tamtahsilat.com'>https://dashboard.tamtahsilat.com</a><ul><li>https://dashboard.tamtahsilat.com/password-reset/</li></ul></li><li><a href='https://dashboard.tamtahsilat.com/password-reset/'>https://dashboard.tamtahsilat.com/password-reset/</a><ul><li>https://dashboard.tamtahsilat.com/login/</li></ul></li><li><a href='https://dashboard.tamtahsilat.com/login/'>https://dashboard.tamtahsilat.com/login/</a><ul><li>https://dashboard.tamtahsilat.com/password-reset/</li></ul></li></ul>
+                    </div>
+                </div>
 
-            <div class="section">
-                <h2>Vulnerability Findings (Ranked by Risk)</h2>
-                <table><thead><tr><th>Finding</th><th>Severity (CVSS)</th><th>Remediation Advisory</th></tr></thead><tbody>
-            <tr>
-                <td class="vuln-cell">Sensitive File: https://dashboard.tamtahsilat.com/robots.txt</td>
-                <td class="severity-cell"><span class='badge' style='background-color: #ffff00'>MEDIUM (5.3)</span></td>
-                <td class="remediation-cell">Remove sensitive files from the production server. Configure web server to deny access to hidden files (.env, .git).</td>
-            </tr>
-            
-            <tr>
-                <td class="vuln-cell">Missing Header: Content-Security-Policy</td>
-                <td class="severity-cell"><span class='badge' style='background-color: #00ff00'>LOW (3.0)</span></td>
-                <td class="remediation-cell">Configure the web server to send missing security headers (X-Frame-Options, HSTS, CSP).</td>
-            </tr>
-            </tbody></table>
+                <!-- Findings -->
+                <div class="section">
+                    <h2>Detailed Findings & Remediation</h2>
+                    <table><thead><tr><th>Finding</th><th>Severity</th><th>Remediation Advisory</th></tr></thead><tbody><tr><td class='vuln-cell'>Potential DOM-XSS Sink: innerHTMLs*=</td><td><span class='badge' style='background-color: #ffa500'>MEDIUM (6.1)</span></td><td class='remediation-cell'>Implement Content Security Policy (CSP). Encode all user output.</td></tr><tr><td class='vuln-cell'>Sensitive File: https://dashboard.tamtahsilat.com/robots.txt</td><td><span class='badge' style='background-color: #ffff00'>MEDIUM (5.3)</span></td><td class='remediation-cell'>Remove sensitive files. specific web server rules to deny access.</td></tr><tr><td class='vuln-cell'>Missing Header: Content-Security-Policy</td><td><span class='badge' style='background-color: #00ff00'>LOW (3.0)</span></td><td class='remediation-cell'>Add missing security headers (HSTS, X-Frame-Options, CSP).</td></tr><tr><td class='vuln-cell'>Secret Found: Generic API Key</td><td><span class='badge' style='background-color: #00ccff'>INFO (0.0)</span></td><td class='remediation-cell'>Investigate and apply specific patches.</td></tr></tbody></table>
+                </div>
             </div>
         </body>
         </html>

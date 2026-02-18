@@ -21,7 +21,23 @@ class CVSS:
         "Header": (3.0, "LOW", "#00ff00"),
         "Open Port": (0.0, "INFO", "#00ccff"),
         "Exposed Service": (0.0, "INFO", "#00ccff"),
-        "Exposed Directory": (4.3, "MEDIUM", "#ffff00"), # Depending on what it is
+        "Exposed Directory": (4.3, "MEDIUM", "#ffff00"), # Depending on the directory
+        "DOM-XSS": (7.5, "HIGH", "#ffa500"),
+        "Clickjacking": (4.3, "MEDIUM", "#ffff00"),
+        "Hidden Parameter": (5.3, "MEDIUM", "#ffff00"),
+        "Hidden Parameter Found": (5.3, "MEDIUM", "#ffff00"),
+        "NoSQL Injection": (8.5, "HIGH", "#ffa500"),
+        "GraphQL Exposure": (9.0, "CRITICAL", "#ff0000"),
+        "Schema Exposure": (9.0, "CRITICAL", "#ff0000"),
+        "SSRF": (9.1, "CRITICAL", "#ff0000"),
+        "SSRF Detected": (9.1, "CRITICAL", "#ff0000"),
+        "LFI": (8.5, "HIGH", "#ffa500"),
+        "Path Traversal": (8.5, "HIGH", "#ffa500"),
+        "CORS": (5.5, "MEDIUM", "#ffff00"),
+        "Permissive CORS": (5.5, "MEDIUM", "#ffff00"),
+        "Secret Found": (7.5, "HIGH", "#ffa500"),
+        "High Entropy Secret": (7.5, "HIGH", "#ffa500"),
+        "Public Cloud Bucket": (7.8, "HIGH", "#ffa500"),
     }
 
     @staticmethod
