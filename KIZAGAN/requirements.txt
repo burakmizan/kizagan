@@ -2,3 +2,5 @@ typer
 rich
 aiohttp
 pyfiglet
+beautifulsoup4
+aiohttp-socks

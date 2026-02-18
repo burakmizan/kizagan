@@ -1,0 +1,73 @@
+
+        <!DOCTYPE html>
+        <html>
+        <head>
+            <title>KIZAGAN Security Report</title>
+            <style>
+                body { background-color: #0d0d0d; color: #e0e0e0; font-family: 'Courier New', Courier, monospace; padding: 20px; }
+                h1 { color: #ff3333; text-align: center; border-bottom: 2px solid #ff3333; padding-bottom: 10px; text-shadow: 0 0 10px #ff0000; }
+                h2 { color: #00ff66; margin-top: 0; }
+                .section { margin-bottom: 30px; border: 1px solid #333; padding: 15px; border-radius: 5px; background-color: #121212; }
+                table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+                th { background-color: #1f1f1f; color: #00ff66; padding: 10px; border: 1px solid #444; text-align: left; }
+                td { border: 1px solid #333; padding: 10px; vertical-align: top; }
+                .vuln-cell { color: #ffffff; font-weight: bold; width: 40%; }
+                .severity-cell { width: 20%; }
+                .remediation-cell { color: #cccccc; width: 40%; }
+                .badge { padding: 5px 10px; border-radius: 4px; color: #000; font-weight: bold; font-size: 0.9em; }
+                .safe { color: #00ff66; padding: 10px; }
+                ul { list-style-type: square; color: #00ccff; }
+            </style>
+        </head>
+        <body>
+            <h1>KIZAGAN SECURITY REPORT (EXECUTIVE)</h1>
+            
+            <div class="section">
+                <h2>Execution Summary</h2>
+                <table style="width: auto;">
+                    <tr><td><strong>Target:</strong></td><td>https://dashboard.tamtahsilat.com</td></tr>
+                    <tr><td><strong>Scan Date:</strong></td><td>2026-02-18 17:17:18</td></tr>
+                    <tr><td><strong>Detected Tech:</strong></td><td>Bootstrap, cloudflare</td></tr>
+                </table>
+            </div>
+            
+            <div class="section">
+                <h2>SSL/TLS Status</h2>
+                <p><strong>Issuer:</strong> Google Trust Services</p>
+                <p><strong>Validity:</strong> 61 days left</p>
+            </div>
+
+            <div class="section">
+                <h2>Infrastructure & OSINT</h2>
+                <h3>Open Ports</h3>
+                <ul><li>80/tcp (HTTP)</li><li>443/tcp (HTTPS)</li><li>8080/tcp (HTTP-Proxy)</li></ul>
+                
+
+                <h3>Subdomains</h3>
+                <ul><li>dashboard.tamtahsilat.com</li></ul>
+                
+
+                <h3>Discovered Directories</h3>
+                <ul><li>admin (Status: 200)</li><li>robots.txt (Status: 200)</li><li>dashboard (Status: 200)</li></ul>
+                
+            </div>
+
+            <div class="section">
+                <h2>Vulnerability Findings (Ranked by Risk)</h2>
+                <table><thead><tr><th>Finding</th><th>Severity (CVSS)</th><th>Remediation Advisory</th></tr></thead><tbody>
+            <tr>
+                <td class="vuln-cell">Sensitive File: https://dashboard.tamtahsilat.com/robots.txt</td>
+                <td class="severity-cell"><span class='badge' style='background-color: #ffff00'>MEDIUM (5.3)</span></td>
+                <td class="remediation-cell">Remove sensitive files from the production server. Configure web server to deny access to hidden files (.env, .git).</td>
+            </tr>
+            
+            <tr>
+                <td class="vuln-cell">Missing Header: Content-Security-Policy</td>
+                <td class="severity-cell"><span class='badge' style='background-color: #00ff00'>LOW (3.0)</span></td>
+                <td class="remediation-cell">Configure the web server to send missing security headers (X-Frame-Options, HSTS, CSP).</td>
+            </tr>
+            </tbody></table>
+            </div>
+        </body>
+        </html>
+        
