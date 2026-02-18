@@ -1,0 +1,5 @@
+/admin
+/backup
+/test
+/api/v1/users
+/config
